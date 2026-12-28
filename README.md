@@ -30,15 +30,13 @@ Turn raw security logs, phishing messages, cloud misconfigurations, and transact
 
 ## Screenshots
 
-Drop your screenshots into the [`screenshots/`](screenshots/) folder to render them below:
-
 | Command Center | AI Risk Register & 5×5 Heatmap |
 | :---: | :---: |
-| ![Command Center Dashboard](screenshots/dashboard.png) | ![AI Risk Register](screenshots/risk-register.png) |
+| ![Command Center Dashboard](screenshot/dashboard.png) | ![AI Risk Register](screenshot/risk-register.png) |
 
-| Threat Scanner & Ask Gemini | Executive Summary Report |
-| :---: | :---: |
-| ![Threat Detection Scanner](screenshots/scanner.png) | ![Executive Summary Report](screenshots/executive-summary.png) |
+| Threat Detection Scanner |
+| :---: |
+| ![Threat Detection Scanner](screenshot/detection_scanner.png) |
 
 ---
 
@@ -95,7 +93,7 @@ Verifies risk scoring, threat detection across all 5 attack payloads, secret red
 │       └── app.js       # Views, Risk Register filters/modals, SSE stream & Ask Gemini UI
 ├── tests/
 │   └── smoke.mjs        # End-to-end automated unit, SQLite & REST API smoke tests
-├── screenshots/         # Portfolio screenshot assets (.gitkeep included)
+├── screenshot/          # Portfolio screenshot assets
 ├── .env.example         # Environment variable template (safe placeholders only)
 └── DOCUMENTATION.md     # Full technical guide, SQLite schema & REST/SSE API reference
 ```
