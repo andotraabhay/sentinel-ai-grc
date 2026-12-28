@@ -1,0 +1,26 @@
+{
+  "name": "sentinel-ai-risk-platform",
+  "version": "2.0.0",
+  "description": "SentinelAI — Cyber-Ops Risk Assessment Bot, Multi-Layer Threat Detection Engine, SQLite Storage, and AI-Automated Risk Register (ISO 27001 / NIST CSF).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "keywords": [
+    "cybersecurity",
+    "risk-assessment",
+    "risk-register",
+    "soc",
+    "iso-27001",
+    "nist-csf",
+    "sqlite",
+    "gemini-ai",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

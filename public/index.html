@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelAI — Cyber-Ops Risk & Detection Terminal</title>
+  <meta name="description" content="Integrated Risk Assessment Bot, Real-Time Risk Detection System, and Autonomous Tool-Calling AI Agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2300ff9c'/%3E%3Cstop offset='1' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2L4 7v8c0 7.2 5.1 13.9 12 15 6.9-1.1 12-7.8 12-15V7L16 2z' fill='url(%23g)'/%3E%3Cpath d='M16 9l5 2.5v4c0 3.2-2.1 6-5 6.8-2.9-.8-5-3.6-5-6.8v-4L16 9z' fill='%2305080f'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5v5.5c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5.5L12 2z" stroke="url(#sGrad)" stroke-width="2" fill="rgba(0,255,156,0.08)" />
+            <path d="M9 12l2 2 4-4.5" stroke="#00ff9c" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" />
+            <defs>
+              <linearGradient id="sGrad" x1="4" y1="2" x2="20" y2="22">
+                <stop stop-color="#00ff9c" />
+                <stop offset="1" stop-color="#00e5ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Sentinel<span class="accent">AI</span><span class="term-cursor" aria-hidden="true">_</span></span>
+          <span class="brand-sub">// Cyber-Ops Risk Terminal</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Command Center</span>
+        </button>
+        <button class="nav-item" data-view="assess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Risk Assessment Bot</span>
+        </button>
+        <button class="nav-item" data-view="detect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v3l2 2"/></svg>
+          <span>Risk Detection System</span>
+          <span class="nav-badge" id="nav-alert-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="register">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <span>Risk Register</span>
+        </button>
+        <button class="nav-item" data-view="agent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/><path d="M9.5 16h5"/></svg>
+          <span>AI Agent Hub</span>
+          <span class="nav-dot live"></span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings & API</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-status" id="engine-status">
+          <span class="status-dot"></span>
+          <div>
+            <div class="engine-label">AI Agent Engine</div>
+            <div class="engine-mode" id="sidebar-engine-mode">Built-in Sentinel</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm full-width" id="btn-export-report">
+          Export Executive Report
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="btn-menu" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="page-title">Command Center</h1>
+            <p class="page-subtitle" id="page-subtitle">Unified risk posture, live anomaly detection & autonomous AI agent</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="stream-pill" id="btn-toggle-monitor" title="Toggle live telemetry anomaly stream">
+            <span class="pulse-dot" id="monitor-dot"></span>
+            <span id="monitor-label">LIVE TELEMETRY</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-open-drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Ask AI Agent</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container">
+        <!-- Rendered dynamically by app.js -->
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p class="mono">&gt; INITIALIZING SENTINELAI CYBER-OPS TERMINAL<span class="term-cursor">_</span></p>
+        </div>
+      </main>
+
+      <!-- Collapsible System Log / Live Feed Terminal Ticker -->
+      <section class="sys-ticker collapsed" id="sys-ticker" aria-label="System Log Live Feed">
+        <div class="sys-ticker-bar" id="sys-ticker-toggle" role="button" tabindex="0" aria-expanded="false">
+          <div class="sys-ticker-left">
+            <span class="ticker-dot"></span>
+            <span class="sys-ticker-title">SYSTEM LOG // LIVE FEED</span>
+            <span class="sys-ticker-preview" id="sys-ticker-preview">[BOOT] SQLite engine online — awaiting telemetry…</span>
+          </div>
+          <div class="sys-ticker-right">
+            <span class="dim mono" id="sys-ticker-count">0 EVT</span>
+            <span class="sys-ticker-chevron" id="sys-ticker-chevron">▲ EXPAND</span>
+          </div>
+        </div>
+        <div class="sys-ticker-body" id="sys-ticker-body"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Slide-out AI Agent Quick Drawer -->
+  <aside class="agent-drawer" id="agent-drawer" aria-label="Quick AI Agent Drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span class="status-dot"></span>
+        <span>SentinelAI Copilot</span>
+      </div>
+      <div class="drawer-actions">
+        <button class="icon-btn" id="btn-expand-agent" title="Open full AI Agent Hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-close-drawer" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-messages" id="drawer-messages"></div>
+    <div class="drawer-quick">
+      <button class="chip" data-quick="Give me a full posture summary and top critical risks">Posture audit</button>
+      <button class="chip" data-quick="List all active critical alerts">Critical alerts</button>
+      <button class="chip" data-quick="Generate executive board risk report">Board report</button>
+    </div>
+    <form class="drawer-input" id="drawer-form">
+      <input type="text" id="drawer-prompt" placeholder="Ask agent to assess, scan, or triage…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">Details</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
